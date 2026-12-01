@@ -1,0 +1,25 @@
+Problems to Solve
+=================
+
+1. Multi-stage IVR support i.e. IVRs that contain multiple <Gather />s
+
+Can be implemented using a state machine with state being kept in a static dictionary keyed by call SID.
+Need to listen for call status updates and remove state from the dictionary when call hangs up or is transferred.
+
+Needs good abstractions to hide the messy machinery of the state machine.
+
+2. Run Function analog
+
+Seems like this is probably not needed as the IVR code can just get data from anywhere it needs to.
+
+3. Variables and function results that can be referenced in other parts of the IVR
+
+Strongly typed state per IVR to hold variables
+
+4. Send to Flex analog
+
+Have to build this by hand using <Enqueue>
+
+5. Replicate call log (hard)
+
+We'd presumably need to build a UI for this. Not really sure how to go about it.
